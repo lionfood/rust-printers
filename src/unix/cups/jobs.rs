@@ -172,7 +172,8 @@ pub fn print_file(
         });
 
         if let Some(name) = username {
-            cupsSetUser(name.as_ptr() as *const i8);
+            let uname = str_to_cstring(name);
+            cupsSetUser(uname.as_ptr());
         }
 
         let result = cupsPrintFile(
